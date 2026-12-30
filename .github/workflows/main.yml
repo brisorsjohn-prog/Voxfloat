@@ -12,12 +12,15 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: voxfloat-android
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: |
+          if [ ! -d voxfloat-android ]; then
+            unzip -q voxfloat-android-fixed.zip 'voxfloat-android/*'
+          fi
 
       - uses: actions/setup-java@v4
         with:
@@ -29,6 +32,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug APK
+        working-directory: voxfloat-android
         run: gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
